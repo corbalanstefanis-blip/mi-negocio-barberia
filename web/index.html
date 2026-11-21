@@ -115,7 +115,7 @@ footer{text-align:center;color:var(--soft);font-size:12px;padding-top:32px}
 <body>
 <div class="stripe"></div>
 <div class="wrap">
-  <header class="top"><a class="logo" href="#" aria-label="MI NEGOCIO"><img src="logo.jpg" alt="MI NEGOCIO, sistemas de gestión" width="458" height="92"></a><a class="tl" href="#demo">Ver la demo</a></header>
+  <header class="top"><a class="logo" href="#" aria-label="MI NEGOCIO"><img src="logo.jpg" alt="MI NEGOCIO, sistemas de gestión" width="1000" height="201"></a><a class="tl" href="#demo">Ver la demo</a></header>
 
   <div class="hero">
     <div>
@@ -220,7 +220,7 @@ footer{text-align:center;color:var(--soft);font-size:12px;padding-top:32px}
       <li>La caja, los costos, el stock y los reportes quedan en tu dispositivo: hacé respaldos.</li>
       <li>Qué incluye y qué no incluye, está todo explicado en las Políticas y Condiciones.</li>
     </ul></div>
-    <label class="chk"><input type="checkbox" id="acepto"><span>Leí y acepto las <a href="politicas.html" target="_blank" rel="noopener">Políticas y Condiciones</a> de MI NEGOCIO, versión 1.3 del 20 de noviembre de 2026.</span></label>
+    <label class="chk"><input type="checkbox" id="acepto"><span>Leí y acepto las <a href="politicas.html" target="_blank" rel="noopener">Políticas y Condiciones</a> de MI NEGOCIO, versión 1.2 del 7 de noviembre de 2026.</span></label>
     <div class="btns" style="margin-top:20px"><a class="btn main" id="contratarBtn" href="#contratar" aria-disabled="true">Contratar por WhatsApp</a></div>
     <p class="fine" id="contratarMsg">Marcá la casilla para continuar. Por ahora el alta y el pago se coordinan por WhatsApp. Más adelante vas a poder pagar y renovar desde "Mi suscripción", dentro de MI NEGOCIO.</p>
   </section>
@@ -272,7 +272,7 @@ const wa=t=>`https://wa.me/${CONFIG.WHATSAPP.replace(/\D/g,'')}?text=${encodeURI
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
 
 const chk=$('#acepto'),cb=$('#contratarBtn'),cm=$('#contratarMsg');
-const POLICY_VERSION='1.3'; const MSG=()=>`Hola, quiero contratar MI NEGOCIO Barbería. Leí y acepto las Políticas y Condiciones de MI NEGOCIO (versión ${POLICY_VERSION}, 20 de noviembre de 2026). Fecha y hora de aceptación: ${new Date().toLocaleString('es-AR')}.`;
+const POLICY_VERSION='1.2'; const MSG=()=>`Hola, quiero contratar MI NEGOCIO Barbería. Leí y acepto las Políticas y Condiciones de MI NEGOCIO (versión ${POLICY_VERSION}, 7 de noviembre de 2026). Fecha y hora de aceptación: ${new Date().toLocaleString('es-AR')}.`;
 const M0=cm.textContent;function syncC(){const ok=chk.checked;cm.style.color='';cm.textContent=ok?'Listo. Se abre WhatsApp con tu mensaje y ahí coordinamos el alta y el pago.':M0;cb.setAttribute('aria-disabled',ok?'false':'true');if(ok){cb.href=wa(MSG());cb.target='_blank';cb.rel='noopener'}else{cb.href='#contratar';cb.removeAttribute('target')}}
 chk.addEventListener('change',syncC);
 cb.addEventListener('click',e=>{if(!chk.checked){e.preventDefault();cm.textContent='Para continuar, marcá "Leí y acepto las Políticas y Condiciones de MI NEGOCIO".';cm.style.color='#F1EFEA';chk.focus()}});
